@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Advanced Age Calculator</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: linear-gradient(135deg,#1d2671,#c33764);
+    }
+
+    .container{
+      width:400px;
+      background:white;
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.3);
+      text-align:center;
+    }
+
+    h1{
+      margin-bottom:20px;
+      color:#333;
+    }
+
+    .input-box{
+      margin:20px 0;
+    }
+
+    input{
+      width:100%;
+      padding:12px;
+      font-size:18px;
+      border:2px solid #ccc;
+      border-radius:10px;
+      outline:none;
+    }
+
+    button{
+      margin-top:20px;
+      padding:12px 25px;
+      border:none;
+      background:#1d2671;
+      color:white;
+      font-size:18px;
+      border-radius:10px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      background:#c33764;
+    }
+
+    .result{
+      margin-top:25px;
+      padding:20px;
+      background:#f4f4f4;
+      border-radius:15px;
+    }
+
+    .result h2{
+      color:#222;
+      margin-bottom:10px;
+    }
+
+    .age-box{
+      display:flex;
+      justify-content:space-between;
+      margin-top:15px;
+    }
+
+    .card{
+      width:30%;
+      background:#1d2671;
+      color:white;
+      padding:15px 10px;
+      border-radius:10px;
+    }
+
+    .card h3{
+      font-size:28px;
+    }
+
+    .card p{
+      margin-top:5px;
+      font-size:14px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Advanced Age Calculator</h1>
+
+    <div class="input-box">
+      <input type="date" id="dob">
+    </div>
+
+    <button onclick="calculateAge()">Calculate Age</button>
+
+    <div class="result" id="result">
+      <h2>Your Age</h2>
+
+      <div class="age-box">
+        <div class="card">
+          <h3 id="years">0</h3>
+          <p>Years</p>
+        </div>
+
+        <div class="card">
+          <h3 id="months">0</h3>
+          <p>Months</p>
+        </div>
+
+        <div class="card">
+          <h3 id="days">0</h3>
+          <p>Days</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+
+    function calculateAge(){
+
+      let dob = document.getElementById("dob").value;
+
+      if(dob === ""){
+        alert("Please select your birth date");
+        return;
+      }
+
+      let birthDate = new Date(dob);
+      let today = new Date();
+
+      let years = today.getFullYear() - birthDate.getFullYear();
+      let months = today.getMonth() - birthDate.getMonth();
+      let days = today.getDate() - birthDate.getDate();
+
+      if(days < 0){
+        months--;
+        days += 30;
+      }
+
+      if(months < 0){
+        years--;
+        months += 12;
+      }
+
+      document.getElementById("years").innerHTML = years;
+      document.getElementById("months").innerHTML = months;
+      document.getElementById("days").innerHTML = days;
+    }
+
+  </script>
+
+</body>
+</html>
